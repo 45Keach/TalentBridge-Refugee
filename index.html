@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentBridge Refugee – From Skills to Opportunities</title>
+  <meta name="description" content="TalentBridge Refugee connects skilled refugees in Kenya to mentors, practical projects and jobs.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="banner" role="note">
+    Prototype – sample profiles only, not real verified candidates.
+  </div>
+
+  <header class="site-header">
+    <a href="#welcome" class="brand" data-link>
+      <span class="brand-mark" aria-hidden="true">TB</span>
+      <span class="brand-text">TalentBridge <strong>Refugee</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#welcome" data-link>Home</a>
+      <a href="#profile" data-link>Skills Profile</a>
+      <a href="#mentors" data-link>Mentors</a>
+      <a href="#opportunities" data-link>Opportunities</a>
+      <a href="#impact" data-link>Impact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. WELCOME -->
+    <section id="welcome" class="page" aria-labelledby="welcomeTitle">
+      <div class="hero">
+        <p class="eyebrow">From Skills to Opportunities</p>
+        <h1 id="welcomeTitle">Skilled refugees have the talent. They need the doors opened.</h1>
+        <p class="lead">
+          Many refugees in Kenya hold degrees and years of professional experience, yet end up
+          underemployed because they have no local work experience, no referrals and no professional network.
+          TalentBridge Refugee connects them to mentors, short paid projects and jobs.
+        </p>
+        <div class="cta-row">
+          <a href="#profile" class="btn btn-primary" data-link data-role="refugee">I'm a refugee professional</a>
+          <a href="#mentors" class="btn btn-secondary" data-link data-role="mentor">I'm a mentor</a>
+          <a href="#opportunities" class="btn btn-secondary" data-link data-role="employer">I'm an employer</a>
+        </div>
+        <p class="role-note" id="roleNote" aria-live="polite"></p>
+      </div>
+
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <article class="card step">
+          <span class="step-num">1</span>
+          <h3>Show your skills</h3>
+          <p>Build a skills profile and demonstrate what you can do with a practical task, not only certificates.</p>
+        </article>
+        <article class="card step">
+          <span class="step-num">2</span>
+          <h3>Get a mentor</h3>
+          <p>Be matched with professionals in your field who give guidance, feedback and introductions.</p>
+        </article>
+        <article class="card step">
+          <span class="step-num">3</span>
+          <h3>Do real projects and get hired</h3>
+          <p>Complete short paid projects and internships to earn local experience and references.</p>
+        </article>
+      </div>
+
+      <div class="pathway card" aria-label="The TalentBridge pathway">
+        <h3>The TalentBridge pathway</h3>
+        <ol class="pathway-list">
+          <li>Skilled refugee</li>
+          <li>Skills profile and practical task</li>
+          <li>Mentorship and connections</li>
+          <li>Practical projects and experience</li>
+          <li>Career opportunities</li>
+        </ol>
+      </div>
+
+      <div class="sdg-strip">
+        <span class="sdg sdg8">SDG 8 · Decent work</span>
+        <span class="sdg sdg10">SDG 10 · Reduced inequalities</span>
+        <span class="sdg sdg17">SDG 17 · Partnerships</span>
+        <span class="sdg sdg4">SDG 4 · Quality education</span>
+      </div>
+    </section>
+
+    <!-- 2. SKILLS PROFILE -->
+    <section id="profile" class="page" aria-labelledby="profileTitle" hidden>
+      <h2 id="profileTitle" class="page-title">Your skills profile</h2>
+      <p class="page-sub">Tell us about your education, experience and skills. Nothing leaves your browser in this prototype.</p>
+
+      <div class="two-col">
+        <form id="profileForm" class="card form" novalidate>
+          <div class="form-actions top">
+            <button type="button" class="btn btn-ghost" id="loadSample">Load a sample profile</button>
+          </div>
+
+          <label>Full name
+            <input type="text" id="name" required autocomplete="off" placeholder="e.g. Amina Yusuf (sample)">
+          </label>
+          <label>Country of origin
+            <input type="text" id="country" required placeholder="e.g. South Sudan">
+          </label>
+          <label>Highest education / qualification
+            <input type="text" id="education" required placeholder="e.g. BSc Information Technology">
+          </label>
+          <label>Years of professional experience
+            <input type="number" id="years" min="0" max="50" required placeholder="e.g. 3">
+          </label>
+          <label>Professional field
+            <select id="field" required>
+              <option value="">Select your field…</option>
+              <option>IT</option>
+              <option>Health</option>
+              <option>Education</option>
+              <option>Accounting</option>
+              <option>Design</option>
+              <option>Agribusiness</option>
+            </select>
+          </label>
+          <label>Skills <small>(separate with commas)</small>
+            <input type="text" id="skills" required placeholder="e.g. HTML, JavaScript, web development">
+          </label>
+          <label>Career interest
+            <input type="text" id="interest" placeholder="e.g. Junior web developer, remote work">
+          </label>
+          <label>Languages <small>(separate with commas)</small>
+            <input type="text" id="languages" placeholder="e.g. English, Arabic, Swahili">
+          </label>
+          <label>Skills demonstration
+            <textarea id="demo" rows="3" placeholder="Link to a portfolio, or describe a practical task you completed (e.g. built a simple website for a school)"></textarea>
+          </label>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Generate my CV summary</button>
+            <button type="button" class="btn btn-ghost" id="clearProfile">Clear</button>
+          </div>
+        </form>
+
+        <aside class="card profile-card" id="profileCard" aria-live="polite">
+          <div class="empty" id="profileEmpty">
+            <h3>Your profile card will appear here</h3>
+            <p>Fill in the form and choose <strong>Generate my CV summary</strong>.</p>
+          </div>
+          <div id="profileResult" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. MENTOR MATCHING -->
+    <section id="mentors" class="page" aria-labelledby="mentorsTitle" hidden>
+      <h2 id="mentorsTitle" class="page-title">Mentor matching</h2>
+      <p class="page-sub" id="mentorsSub">Create your skills profile to see your top mentor matches.</p>
+
+      <div id="topMatches" hidden>
+        <h3 class="section-title">Your top 3 matches</h3>
+        <div class="grid" id="topMatchGrid"></div>
+      </div>
+
+      <h3 class="section-title">All sample mentors</h3>
+      <div class="grid" id="mentorGrid"></div>
+    </section>
+
+    <!-- 4. OPPORTUNITY BOARD -->
+    <section id="opportunities" class="page" aria-labelledby="oppTitle" hidden>
+      <h2 id="oppTitle" class="page-title">Opportunity board</h2>
+      <p class="page-sub">Micro-internships, practical projects and remote or freelance work from sample NGOs and employers.</p>
+
+      <div id="recommended" hidden>
+        <h3 class="section-title">Recommended for you</h3>
+        <div class="grid" id="recommendedGrid"></div>
+      </div>
+
+      <div class="filter-row">
+        <label for="fieldFilter">Filter by field</label>
+        <select id="fieldFilter">
+          <option value="All">All fields</option>
+          <option>IT</option>
+          <option>Health</option>
+          <option>Education</option>
+          <option>Accounting</option>
+          <option>Design</option>
+          <option>Agribusiness</option>
+        </select>
+        <span class="count" id="oppCount"></span>
+      </div>
+      <div class="grid" id="oppGrid"></div>
+    </section>
+
+    <!-- 5. IMPACT DASHBOARD -->
+    <section id="impact" class="page" aria-labelledby="impactTitle" hidden>
+      <h2 id="impactTitle" class="page-title">Impact dashboard</h2>
+      <p class="page-sub"><strong>Pilot targets, not achieved results.</strong> These are the goals for a first small pilot.</p>
+      <div class="grid stats" id="statsGrid"></div>
+
+      <div class="card sustain">
+        <h3>Business model</h3>
+        <p><strong>Free for refugees and mentors.</strong> Employers and partners pay through placement fees, project facilitation fees, NGO and donor contracts, and corporate mentorship sponsorship.</p>
+        <p class="muted">Partners listed in this prototype are proposed targets, not confirmed partners.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <p><strong>TalentBridge Refugee</strong> – From Skills to Opportunities · Built for the ILO Mini-Hackathon, November 2026</p>
+    <p class="muted">All people, organisations and projects shown are fictional samples for demonstration.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
