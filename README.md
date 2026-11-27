@@ -6,7 +6,7 @@ TalentBridge Refugee is a prototype platform that connects skilled refugees in K
 
 > **Prototype notice:** All profiles, mentors, organisations and opportunities in this project are fictional samples for demonstration. They are not real or verified candidates, and no partners are confirmed.
 
-**Live demo:** [https://45keach.github.io/TalentBridge-Refugee/](https://talentkakuma.netlify.app/)
+**Live demo:** https://talentkakuma.netlify.app
 
 ## The problem
 
